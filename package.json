@@ -1,0 +1,18 @@
+{
+  "name": "pi-label-goto",
+  "version": "1.0.0",
+  "description": "Pi extension: /label and /goto commands to bookmark chat positions and jump back, dropping the middle from context",
+  "keywords": ["pi-package"],
+  "author": "Mike Smullin <mike@smullindesign.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikesmullin/pi-label-goto.git"
+  },
+  "pi": {
+    "extensions": ["./extensions"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
