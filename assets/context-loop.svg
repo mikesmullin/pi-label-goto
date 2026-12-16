@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="740" height="360" viewBox="0 0 740 360" role="img" aria-labelledby="title desc">
+  <title id="title">A conversation loop in pi-label-goto</title>
+  <desc id="desc">The user asks Pi to label a point in the chat as start. After two turns of work, goto start jumps back to the labeled reply.</desc>
+  <defs>
+    <pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.2" fill="#dbd9cc"/>
+    </pattern>
+    <path id="prompt" d="M24 0H226a24 24 0 0 1 24 24q0 8-4 14 2 7 10 12-15 2-24-3l-6 1H24a24 24 0 0 1 0-48Z"/>
+    <path id="request" d="M24 0H174a24 24 0 0 1 24 24q0 8-4 14 2 7 10 12-15 2-24-3l-6 1H24a24 24 0 0 1 0-48Z"/>
+    <path id="jump" d="M24 0H148a24 24 0 0 1 24 24q0 8-4 14 2 7 10 12-15 2-24-3l-6 1H24a24 24 0 0 1 0-48Z"/>
+    <path id="reply" d="M24 0H174a24 24 0 0 1 0 48H24l-6-1q-9 5-24 3 8-5 10-12-4-6-4-14A24 24 0 0 1 24 0Z"/>
+    <path id="work" d="M24 0H70a24 24 0 0 1 0 48H24l-6-1q-9 5-24 3 8-5 10-12-4-6-4-14A24 24 0 0 1 24 0Z"/>
+    <path id="tag" d="M2 18 20 2Q22 0 26 0H110Q117 0 117 7V37Q117 44 110 44H26Q22 44 20 42L2 26Q-2 22 2 18Z"/>
+  </defs>
+
+  <rect width="740" height="360" rx="20" fill="#faf8ee"/>
+  <rect width="740" height="360" rx="20" fill="url(#paper)"/>
+
+  <g stroke="#202136" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Session rail -->
+    <path d="M48 0V360" stroke-width="4"/>
+    <circle cx="48" cy="100" r="12" fill="#ffcb47"/>
+    <circle cx="48" cy="100" r="4" fill="#202136" stroke="none"/>
+    <g fill="#fff">
+      <circle cx="48" cy="200" r="8"/>
+      <circle cx="48" cy="264" r="8"/>
+    </g>
+
+    <!-- Return to the bookmark -->
+    <path d="M493 310C384 339 265 295 301 239C334 188 405 263 329 263C256 263 258 203 349 155"
+          stroke-dasharray="9 10" stroke-width="4" fill="none"/>
+    <path d="M332 149 366 140 350 172 346 156Z" fill="#ffcb47"/>
+
+    <!-- Chat bubbles and label -->
+    <g fill="#202136" transform="translate(2 4)">
+      <use xlink:href="#prompt" x="438" y="25"/>
+      <use xlink:href="#reply" x="86" y="76"/>
+      <use xlink:href="#tag" x="304" y="78"/>
+      <use xlink:href="#request" x="490" y="127"/>
+      <use xlink:href="#work" x="86" y="176"/>
+      <use xlink:href="#work" x="86" y="240"/>
+      <use xlink:href="#jump" x="516" y="287"/>
+    </g>
+    <g fill="#5654de">
+      <use xlink:href="#prompt" x="438" y="25"/>
+      <use xlink:href="#request" x="490" y="127"/>
+      <use xlink:href="#jump" x="516" y="287"/>
+    </g>
+    <g fill="#fff">
+      <use xlink:href="#reply" x="86" y="76"/>
+      <use xlink:href="#work" x="86" y="176"/>
+      <use xlink:href="#work" x="86" y="240"/>
+    </g>
+    <use xlink:href="#tag" x="304" y="78" fill="#ffcb47"/>
+    <circle cx="325" cy="100" r="4.5" fill="#faf8ee"/>
+    <path d="M357 63l-5-12m20 10 3-20m11 25 10-12" stroke-width="4"/>
+  </g>
+
+  <g font-family="ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace"
+     font-size="24" letter-spacing="-0.6" font-weight="bold" text-anchor="middle" fill="#202136">
+    <text x="563" y="57" fill="white">label this start</text>
+    <text x="185" y="108">ok, labeled.</text>
+    <text x="375" y="108">start</text>
+    <text x="589" y="159" fill="white">do some work</text>
+    <text x="133" y="208">work</text>
+    <text x="133" y="272">work</text>
+    <text x="602" y="319" fill="white">goto start</text>
+  </g>
+</svg>

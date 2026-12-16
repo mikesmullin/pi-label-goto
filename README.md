@@ -4,17 +4,26 @@ Bookmark positions in your [Pi](https://pi.dev) chat and jump back to them — d
 
 Pi sessions are append-only trees, and the active context is the path from the root to the current leaf. `/goto` moves that leaf pointer back to a spot you labeled, so the turns after the label fall out of context. Nothing is deleted: the abandoned turns stay in the session file and remain reachable via `/tree`.
 
+<img src="assets/context-loop.svg" width="100%" alt="Pi labels a reply as start. After two turns of work, the user's “goto start” jumps back to that reply.">
+
 ## Why
 
-The killer workflow is a **context loop**:
+When you have a list of work to be processed serially,
 
-1. Start a fresh session and prime it with everything the model needs (project overview, conventions, goals).
-2. `/label start`
-3. Do a chunk of work.
-4. When the context window fills up: `/goto start`
-5. You're back at the primed starting point with a nearly empty context. Repeat from step 3.
+the killer workflow is a **context loop**:
 
-No re-priming on every iteration — you get a lot done quickly, even with a small model.
+1. Show or describe one example of the work. (one loop iteration).
+2. Say something like: "Use your label tool to mark the beginning of our loop. Finish one item, then use your goto tool to suggest the next item."
+
+With this strategy, even a small model can complete an infinite list of work.
+
+> 💫 **PRO TIPS**: For best results 
+> 1. Structure the HOWTO BEFORE the label, to avoid restating it 
+>    - or AFTER (prefix to work item, if each has a unique process)
+> 2. Encourage agent to pass notes via goto, like:
+>    - lessons learned, challenges overcome (kind of like RSI)
+>    - outcome of item processed (can lead to retries/resiliency)
+>    - recommended next item to process (saves time on reorientation)
 
 ## Install
 
@@ -44,21 +53,11 @@ curl --create-dirs -o .pi/extensions/label-goto.ts \
 pi -e ./extensions/label-goto.ts
 ```
 
-## Commands
+## Tools
 
-| Command | What it does |
-|---|---|
-| `/label <name>` | Bookmark the current chat position. Reusing a name moves the label. |
-| `/goto <name>` | Jump back to a label; later turns drop out of the active context. Tab-completes label names; with no name, opens a picker. |
-| `/goto --summarize <name>` | Same jump, but keeps a short summary of the abandoned turns in context. |
-| `/labels` | List labels in this session (marks your current position). |
-| `/unlabel <name>` | Remove a label. |
-
-## Tools (model-facing)
-
-The two core operations are exposed to the agent as tool calls, so the model
-itself can checkpoint and rewind the conversation (e.g. "label this as
-`known-good`, and if the refactor goes sideways, goto back to it"):
+If you vaguely mention to use `label...goto` strategy, 
+the agent is often smart enough to construct its own checkpoint,
+and rewind the conversation. (e.g. "`label` this as "known-good", and if the refactor goes sideways, `goto` back to it"):
 
 | Tool call | What it does |
 |---|---|
@@ -70,22 +69,20 @@ settled (tools can't call `navigateTree` mid-turn, so the jump is dispatched as
 the `/goto` command from an `agent_settled` handler). Listing and removing
 bookmarks stays user-facing: `/labels`, `/unlabel`.
 
-## Example
+## Commands
 
-```text
-/label before-refactor
-... agent goes down a rabbit hole ...
-/goto before-refactor
-```
+Slash commands are also available for manual control.
 
-Context is rebuilt as root → `before-refactor`. The rabbit hole becomes an abandoned branch — still visible in `/tree`, just no longer in the model's context.
+| Command | What it does |
+|---|---|
+| `/label <name>` | Bookmark the current chat position. Reusing a name moves the label. |
+| `/goto <name>` | Jump back to a label; later turns drop out of the active context. Tab-completes label names; with no name, opens a picker. |
+| `/goto --summarize <name>` | Same jump, but keeps a short summary of the abandoned turns in context. |
+| `/labels` | List labels in this session (marks your current position). |
+| `/unlabel <name>` | Remove a label. |
 
 ## Notes
 
 - Labels are stored in the session file, so they survive `/reload` and session resume.
 - `/goto` rewinds the **conversation only**. File edits, git state, and running processes are not reverted — pair it with a git-checkpoint extension if you want the workspace to rewind too.
-- Built-in `/tree` (Escape twice) can do the same jump by hand: **Shift+L** labels a node, **Ctrl+L** filters to labeled nodes, **Enter** jumps.
-
-## License
-
-[MIT](LICENSE) © Mike Smullin
+- We're reusing the harness' built-in `/tree` feature (ESC twice in Pi) to do the jump.
