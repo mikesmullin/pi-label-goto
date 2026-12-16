@@ -54,6 +54,22 @@ pi -e ./extensions/label-goto.ts
 | `/labels` | List labels in this session (marks your current position). |
 | `/unlabel <name>` | Remove a label. |
 
+## Tools (model-facing)
+
+The two core operations are exposed to the agent as tool calls, so the model
+itself can checkpoint and rewind the conversation (e.g. "label this as
+`known-good`, and if the refactor goes sideways, goto back to it"):
+
+| Tool call | What it does |
+|---|---|
+| `label(label)` | Bookmark the current chat position under `label`. |
+| `goto(label, summarize?, note?)` | Rewind to the bookmark; later turns drop out of context. `summarize` keeps a short recap. After the jump, `note` (or a generic continue prompt) is injected as a **user message**, so the agent automatically picks work back up from the checkpoint — that's what makes model-driven context loops possible. |
+
+`goto` terminates the current turn and rewinds the session once the agent has
+settled (tools can't call `navigateTree` mid-turn, so the jump is dispatched as
+the `/goto` command from an `agent_settled` handler). Listing and removing
+bookmarks stays user-facing: `/labels`, `/unlabel`.
+
 ## Example
 
 ```text
