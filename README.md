@@ -4,6 +4,8 @@ Bookmark positions in your [Pi](https://pi.dev) chat and jump back to them — d
 
 Pi sessions are append-only trees, and the active context is the path from the root to the current leaf. `/goto` moves that leaf pointer back to a spot you labeled, so the turns after the label fall out of context. Nothing is deleted: the abandoned turns stay in the session file and remain reachable via `/tree`.
 
+Watch 📺 [video demonstration](https://www.youtube.com/watch?v=JE4z3ADDFyI) (5min)
+
 <img src="assets/context-loop.svg" width="100%" alt="Pi labels a reply as start. After two turns of work, the user's “goto start” jumps back to that reply.">
 
 ## Why
